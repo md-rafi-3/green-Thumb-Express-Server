@@ -27,7 +27,7 @@ async function run() {
 
 
     app.get("/fetGardeners",async(req,res)=>{
-       const result=await featuredGardenersCollections.find({status:"active"}).toArray();
+       const result=await featuredGardenersCollections.find({status:"active"}).limit(6).toArray();
        res.send(result)
 
     })
