@@ -23,13 +23,19 @@ async function run() {
     await client.connect();
 
    
-    const featuredGardenersCollections=client.db("gardenDB").collection("feturedGardeners");
+    const gardenersCollections=client.db("gardenDB").collection("gardeners");
+    const tipsCollections=client.db("gardenDB").collection("tips");
 
 
-    app.get("/fetGardeners",async(req,res)=>{
-       const result=await featuredGardenersCollections.find({status:"active"}).limit(6).toArray();
+    app.get("/gardeners/featured",async(req,res)=>{
+       const result=await gardenersCollections.find({status:"active"}).limit(6).toArray();
        res.send(result)
 
+    })
+
+    app.get("/tips/tranding",async(req,res)=>{
+      const result=await tipsCollections.find().sort({likes: -1}).limit(6).toArray();
+      res.send(result)
     })
     
 
