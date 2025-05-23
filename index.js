@@ -1,5 +1,5 @@
 const express = require("express");
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const cors = require("cors");
 const app = express();
 const port = process.env.PORT || 3000;
@@ -25,6 +25,12 @@ async function run() {
 
     const gardenersCollections = client.db("gardenDB").collection("gardeners");
     const tipsCollections = client.db("gardenDB").collection("tips");
+     
+    app.post("/gardeners",async(req,res)=>{
+      const newGardeners=req.body;
+      const result=await gardenersCollections.insertOne(newGardeners);
+      res.send(result)
+    })
 
     app.get("/gardeners", async (req, res) => {
       const result = await gardenersCollections
@@ -36,12 +42,25 @@ async function run() {
 
     app.get("/gardeners/featured", async (req, res) => {
       const result = await gardenersCollections
-        .find({ status: "active" })
+        .find({ status: "Active" })
         .limit(6)
         .toArray();
       res.send(result);
     });
 
+   
+    // tips manage
+
+   app.post("/tips",async(req,res)=>{
+    const newTips=req.body;
+    const result=await tipsCollections.insertOne(newTips);
+    res.send(result)
+   })
+
+    app.get("/tips",async(req,res)=>{
+      const result=await tipsCollections.find().toArray();
+      res.send(result)
+    })
     app.get("/tips/tranding", async (req, res) => {
       const result = await tipsCollections
         .find()
@@ -50,6 +69,13 @@ async function run() {
         .toArray();
       res.send(result);
     });
+
+    app.get("/tips/:id",async(req,res)=>{
+      const  id=req.params.id;
+      const quary={_id: new ObjectId(id)};
+      const result=await tipsCollections.findOne(quary);
+      res.send(result);
+    })
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
