@@ -57,11 +57,25 @@ async function run() {
     res.send(result)
    })
 
+
+
+     app.get("/tips/privet",async(req,res)=>{
+      const result=await tipsCollections.find().toArray();
+      res.send(result)
+    })
+
+    app.delete("/tips/privet/:id",async(req,res)=>{
+      const id=req.params.id;
+      const quary={_id: new ObjectId(id)}
+      const result=await tipsCollections.deleteOne(quary);
+      res.send(result);
+    })
+
     app.get("/tips",async(req,res)=>{
       const result=await tipsCollections.find({availability: "public"}).toArray();
       res.send(result)
     })
-    app.get("/tips/tranding", async (req, res) => {
+    app.get("/tips/tranding", async (req, res) =>{
       const result = await tipsCollections
         .find()
         .sort({ likes: -1 })
