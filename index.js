@@ -7,9 +7,9 @@ const port = process.env.PORT || 3000;
 // middleware
 app.use(cors());
 app.use(express.json());
+require('dotenv').config();
 // uri
-const uri =
-  "mongodb+srv://green-thumb-db:9yEeq5nggY5Yal79@cluster0.cmpq8iw.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+const uri =`mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.cmpq8iw.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`
 const client = new MongoClient(uri, {
   serverApi: {
     version: ServerApiVersion.v1,
