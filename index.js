@@ -58,7 +58,7 @@ async function run() {
    })
 
     app.get("/tips",async(req,res)=>{
-      const result=await tipsCollections.find().toArray();
+      const result=await tipsCollections.find({availability: "public"}).toArray();
       res.send(result)
     })
     app.get("/tips/tranding", async (req, res) => {
