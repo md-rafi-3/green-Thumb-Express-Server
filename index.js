@@ -42,7 +42,7 @@ async function run() {
 
     app.get("/gardeners/featured", async (req, res) => {
       const result = await gardenersCollections
-        .find({ status: "Active" })
+        .find({ status: "Active" }).sort({followersCount:-1})
         .limit(6)
         .toArray();
       res.send(result);
