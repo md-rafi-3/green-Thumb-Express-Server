@@ -32,13 +32,12 @@ async function run() {
       res.send(result)
     })
 
-    app.get("/gardeners", async (req, res) => {
-      const result = await gardenersCollections
-        .find()
-        .sort({ followersCount: -1 })
-        .toArray();
-      res.send(result);
-    });
+    app.get('/gardeners', async (req, res) => {
+  const email = req.query.email;
+  const query = email ? { email: email } : {};
+  const result = await gardenersCollections.find(query).sort({followers:-1}).toArray();
+  res.send(result);
+});
 
     app.get("/gardeners/featured", async (req, res) => {
       const result = await gardenersCollections
