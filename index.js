@@ -47,6 +47,26 @@ async function run() {
       res.send(result);
     });
 
+
+    app.patch("/gardeners",async(req,res)=>{
+      const {email,displayName,photoURL,bio,expertise,location}=req.body;
+      console.log(email,displayName,photoURL,bio,expertise,location)
+      const filter={email:email};
+      const updatedDoc={
+        $set:{
+          displayName:displayName,
+          photoURL:photoURL,
+          bio:bio,
+          location:location,
+          expertise:expertise
+        }
+
+      }
+
+      const result=await gardenersCollections.updateOne(filter,updatedDoc);
+      res.send(result);
+    })
+
    
     // tips manage
 
@@ -77,7 +97,7 @@ async function run() {
     app.get("/tips/tranding", async (req, res) =>{
       const result = await tipsCollections
         .find()
-        .sort({ likes: -1 })
+        .sort({likesCount: -1 })
         .limit(6)
         .toArray();
       res.send(result);
