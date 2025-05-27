@@ -78,6 +78,19 @@ async function run() {
 
 
 
+ app.put("/tips/privet/:id",async(req,res)=>{
+  const id=req.params.id;
+  const filter={_id: new ObjectId(id)};
+    const options = { upsert: true };
+    const tipsData=req.body;
+    console.log(tipsData)
+    const updatedDoc={
+      $set:tipsData
+    }
+    const result=await tipsCollections.updateOne(filter,updatedDoc,options);
+    res.send(result)
+ })
+
      app.get("/tips/privet",async(req,res)=>{
       const result=await tipsCollections.find().toArray();
       res.send(result)
@@ -88,6 +101,13 @@ async function run() {
       const quary={_id: new ObjectId(id)}
       const result=await tipsCollections.deleteOne(quary);
       res.send(result);
+    })
+
+    app.get("/tips/privet/:id",async(req,res)=>{
+      const id=req.params.id;
+      const quary={_id: new ObjectId(id)};
+      const result=await tipsCollections.findOne(quary);
+      res.send(result)
     })
 
     app.get("/tips",async(req,res)=>{
