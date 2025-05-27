@@ -91,6 +91,18 @@ async function run() {
     res.send(result)
  })
 
+   app.patch("/tips/privet",async(req,res)=>{
+    const {_id,likeCount}=req.body;
+    const filter={ _id: new ObjectId(_id) };;
+    const updatedDoc={
+      $set:{
+        likeCount:likeCount
+      }
+    }
+    const result=await tipsCollections.updateOne(filter,updatedDoc);
+    res.send(result)
+   })
+
      app.get("/tips/privet",async(req,res)=>{
       const result=await tipsCollections.find().toArray();
       res.send(result)
