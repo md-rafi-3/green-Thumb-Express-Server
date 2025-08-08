@@ -74,7 +74,7 @@ You can connect the frontend (`green-thumb-client`) to this server using axios o
 ## 🌐 Related Links
 
 - 🔗 [Live Site](https://green-thumb-auth.web.app/)
-- 📦 [Client Repository](https://github.com/yourusername/green-thumb-client)
+- 📦 [Client Repository](https://github.com/md-rafi-3/Green-Thumb-Client)
 
 ---
 
